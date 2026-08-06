@@ -4,95 +4,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rice Decryptor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Outfit:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --bg-color: #0f172a;
-            --container-bg: #1e293b;
-            --text-color: #f8fafc;
+            /* Default: Dark Minimal */
+            --bg-color: #090d16;
+            --panel-bg: rgba(22, 30, 46, 0.75);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-color: #f1f5f9;
             --label-color: #94a3b8;
             --input-bg: #0f172a;
-            --input-border: #334155;
             --accent-color: #38bdf8;
             --accent-hover: #0284c7;
-            --output-bg: #0f172a;
-            --output-border: #38bdf8;
-            --error-bg: #450a0a;
-            --error-border: #f87171;
-            --error-text: #fca5a5;
-            --success-bg: #064e3b;
-            --success-border: #34d399;
-            --success-text: #a7f3d0;
+            --output-bg: #090d16;
+            --font-main: 'Inter', system-ui, sans-serif;
+            --font-code: 'Fira Code', monospace;
+            --radius: 12px;
+            --glow: 0 0 20px rgba(56, 189, 248, 0.15);
         }
 
         [data-theme="cyberpunk"] {
-            --bg-color: #0d0221;
-            --container-bg: #0f051d;
+            --bg-color: #05010d;
+            --panel-bg: rgba(18, 7, 38, 0.85);
+            --border-color: #ff007f;
             --text-color: #00f5d4;
-            --label-color: #7b2cbf;
-            --input-bg: #190933;
-            --input-border: #ff007f;
+            --label-color: #b5179e;
+            --input-bg: #0d041e;
             --accent-color: #ff007f;
-            --accent-hover: #b8005c;
-            --output-bg: #190933;
-            --output-border: #00f5d4;
-            --error-bg: #2b0000;
-            --error-border: #ff0055;
-            --error-text: #ff99bb;
-            --success-bg: #003822;
-            --success-border: #00f5d4;
-            --success-text: #00f5d4;
+            --accent-hover: #d9006c;
+            --output-bg: #05010d;
+            --font-main: 'Fira Code', monospace;
+            --font-code: 'Fira Code', monospace;
+            --radius: 2px;
+            --glow: 0 0 15px rgba(255, 0, 127, 0.4);
         }
 
         [data-theme="light"] {
-            --bg-color: #f1f5f9;
-            --container-bg: #ffffff;
+            --bg-color: #f8fafc;
+            --panel-bg: rgba(255, 255, 255, 0.85);
+            --border-color: #e2e8f0;
             --text-color: #0f172a;
             --label-color: #475569;
             --input-bg: #ffffff;
-            --input-border: #cbd5e1;
-            --accent-color: #2563eb;
-            --accent-hover: #1d4ed8;
-            --output-bg: #f8fafc;
-            --output-border: #2563eb;
-            --error-bg: #fef2f2;
-            --error-border: #ef4444;
-            --error-text: #991b1b;
-            --success-bg: #ecfdf5;
-            --success-border: #10b981;
-            --success-text: #065f46;
+            --accent-color: #0284c7;
+            --accent-hover: #0369a1;
+            --output-bg: #f1f5f9;
+            --font-main: 'Playfair Display', Georgia, serif;
+            --font-code: 'Fira Code', monospace;
+            --radius: 16px;
+            --glow: 0 10px 25px rgba(0, 0, 0, 0.05);
         }
 
         [data-theme="midnight"] {
-            --bg-color: #030712;
-            --container-bg: #111827;
-            --text-color: #e5e7eb;
-            --label-color: #9ca3af;
-            --input-bg: #1f2937;
-            --input-border: #374151;
+            --bg-color: #020617;
+            --panel-bg: rgba(15, 23, 42, 0.8);
+            --border-color: #1e293b;
+            --text-color: #e2e8f0;
+            --label-color: #64748b;
+            --input-bg: #090d16;
             --accent-color: #6366f1;
             --accent-hover: #4f46e5;
-            --output-bg: #1f2937;
-            --output-border: #6366f1;
-            --error-bg: #371b1e;
-            --error-border: #f87171;
-            --error-text: #fca5a5;
-            --success-bg: #064e3b;
-            --success-border: #34d399;
-            --success-text: #a7f3d0;
+            --output-bg: #020617;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            --radius: 12px;
+            --glow: 0 0 30px rgba(99, 102, 241, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: var(--font-main);
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
-            padding: 30px 20px;
-            min-height: 100vh;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         #particles-canvas {
@@ -106,33 +103,183 @@
             display: none;
         }
 
-        .container {
-            background: var(--container-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            width: 100%;
-            max-width: 800px;
+        /* Full Screen Dashboard Layout */
+        .app-layout {
+            position: relative;
             z-index: 1;
-            transition: background 0.3s ease;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            height: 100vh;
+            width: 100vw;
+            padding: 20px 30px;
+            gap: 20px;
+        }
+
+        /* Top Header Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 12px 24px;
+            box-shadow: var(--glow);
         }
 
         h1 {
-            margin-top: 0;
-            font-size: 1.6rem;
-            color: var(--text-color);
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .controls-bar {
+        .header-controls {
             display: flex;
-            gap: 15px;
-            padding: 12px 15px;
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 8px;
-            margin-bottom: 20px;
             align-items: center;
-            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Main Workspace Splitting */
+        main {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 20px;
+            height: 100%;
+            min-height: 0; /* Important for inner scrolling */
+        }
+
+        .sidebar-panel, .workspace-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            box-shadow: var(--glow);
+        }
+
+        .workspace-panel {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 15px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--label-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: calc(var(--radius) / 2);
+            color: var(--text-color);
+            font-family: var(--font-code);
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        select, input[type="text"] {
+            height: 42px;
+            font-family: var(--font-main);
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: var(--glow);
+        }
+
+        textarea {
+            resize: none;
+            height: 100%;
+            min-height: 120px;
+        }
+
+        /* Split Input Grid */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Action Buttons */
+        button {
+            background: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            border-radius: calc(var(--radius) / 2);
+            padding: 14px 24px;
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: var(--glow);
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        /* Console Output Box */
+        .output-box {
+            background: var(--output-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            border-radius: calc(var(--radius) / 2);
+            padding: 15px;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .output-box.error {
+            border-left-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        .output-box.success {
+            border-left-color: #10b981;
+            color: #a7f3d0;
         }
 
         .checkbox-label {
@@ -140,144 +287,24 @@
             align-items: center;
             gap: 8px;
             cursor: pointer;
-            margin: 0 !important;
-        }
-
-        .checkbox-label input {
-            width: auto !important;
-            cursor: pointer;
-        }
-
-        .form-group {
-            margin-top: 15px;
-        }
-
-        .row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 10px;
-        }
-
-        .col {
-            flex: 1;
-        }
-
-        label {
-            font-weight: 600;
-            display: block;
-            margin-bottom: 6px;
+            font-size: 0.85rem;
             color: var(--label-color);
-            font-size: 0.9rem;
         }
 
-        select, textarea, input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--input-border);
-            border-radius: 6px;
-            font-family: monospace;
-            background-color: var(--input-bg);
-            color: var(--text-color);
-            box-sizing: border-box;
-            transition: border-color 0.2s;
-        }
-
-        select, input[type="text"] {
-            font-family: inherit;
-            height: 40px;
-        }
-
-        select:focus, textarea:focus, input[type="text"]:focus {
-            outline: none;
-            border-color: var(--accent-color);
-        }
-
-        textarea {
-            height: 90px;
-            resize: vertical;
-        }
-
-        button {
-            background-color: var(--accent-color);
-            color: #ffffff;
-            border: none;
-            padding: 12px 20px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-top: 15px;
-            width: 100%;
-            transition: background-color 0.2s ease;
-        }
-
-        button:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            border: 1px solid var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--accent-color);
-            color: #ffffff;
-        }
-
-        .output-box {
-            margin-top: 20px;
-            padding: 15px;
-            background: var(--output-bg);
-            border-left: 4px solid var(--output-border);
-            border-radius: 6px;
-            word-break: break-all;
-            white-space: pre-wrap;
-            font-family: monospace;
-            color: var(--text-color);
-        }
-
-        .error {
-            border-left-color: var(--error-border);
-            background: var(--error-bg);
-            color: var(--error-text);
-        }
-
-        .success {
-            border-left-color: var(--success-border);
-            background: var(--success-bg);
-            color: var(--success-text);
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .key-calc-box {
-            border: 1px dashed var(--input-border);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-            background: rgba(0,0,0,0.1);
-        }
+        .hidden { display: none !important; }
 
         footer {
-            margin-top: auto;
-            padding-top: 25px;
-            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
             color: var(--label-color);
-            z-index: 1;
+            padding: 0 10px;
         }
 
         footer a {
             color: var(--accent-color);
             text-decoration: none;
-            font-weight: 600;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
         }
     </style>
 </head>
@@ -285,227 +312,243 @@
 
 <canvas id="particles-canvas"></canvas>
 
-<div class="container">
-    <h1>Rice Decryptor</h1>
-
-    <div class="controls-bar">
-        <div>
-            <label for="themeSelect" style="display:inline; margin-right: 5px;">Theme:</label>
-            <select id="themeSelect" onchange="changeTheme()" style="width: auto;">
-                <option value="dark">Dark</option>
-                <option value="cyberpunk">Cyberpunk Neon</option>
-                <option value="light">Clean Light</option>
-                <option value="midnight">Midnight Blue</option>
-            </select>
-        </div>
-        <div>
-            <label for="presetSelect" style="display:inline; margin-right: 5px;">Demo Presets:</label>
-            <select id="presetSelect" onchange="loadPreset()" style="width: auto;">
-                <option value="">-- Load Preset --</option>
-                <option value="rsa-2048">RSA-OAEP 2048-bit (Decryption)</option>
-                <option value="ecdsa-p256">ECDSA P-256 (Signature)</option>
-                <option value="eddsa-25519">Ed25519 (Signature)</option>
-            </select>
-        </div>
-        <div>
+<div class="app-layout">
+    <header>
+        <h1>🌾 Rice Decryptor</h1>
+        <div class="header-controls">
+            <div class="form-group" style="flex-direction:row; align-items:center;">
+                <label for="presetSelect" style="margin:0;">Preset:</label>
+                <select id="presetSelect" onchange="loadPreset()">
+                    <option value="">-- Select Demo --</option>
+                    <option value="rsa-2048">RSA-OAEP 2048-bit</option>
+                    <option value="ecdsa-p256">ECDSA P-256 Signature</option>
+                    <option value="eddsa-25519">Ed25519 Signature</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex-direction:row; align-items:center;">
+                <label for="themeSelect" style="margin:0;">Theme:</label>
+                <select id="themeSelect" onchange="changeTheme()">
+                    <option value="dark">Dark Minimal</option>
+                    <option value="cyberpunk">Cyberpunk Neon</option>
+                    <option value="light">Clean Light</option>
+                    <option value="midnight">Midnight Blue</option>
+                </select>
+            </div>
             <label class="checkbox-label">
-                <input type="checkbox" id="particleToggle" onchange="toggleParticles()">
-                Snow Particles
+                <input type="checkbox" id="particleToggle" onchange="toggleParticles()"> Snow
             </label>
         </div>
-    </div>
+    </header>
 
-    <div class="row">
-        <div class="col">
-            <label for="operationMode">Operation Mode:</label>
-            <select id="operationMode" onchange="updateModeUI()">
-                <option value="decrypt" selected>Decrypt Payload</option>
-                <option value="verify">Verify Digital Signature</option>
-                <option value="keygen">Key Generator & Calculator</option>
-            </select>
-        </div>
+    <main>
+        <div class="sidebar-panel">
+            <div class="form-group">
+                <label for="operationMode">Mode</label>
+                <select id="operationMode" onchange="updateModeUI()">
+                    <option value="decrypt" selected>Decrypt Payload</option>
+                    <option value="verify">Verify Signature</option>
+                    <option value="keygen">Key Generator & Calc</option>
+                </select>
+            </div>
 
-        <div class="col" id="algoSchemeCol">
-            <label for="keyType">Algorithm Scheme:</label>
-            <select id="keyType" onchange="updateModeUI()">
-                <option value="RSA" class="mode-decrypt mode-keygen">RSA Scheme</option>
-                <option value="ECC-ECDH" class="mode-decrypt mode-keygen">ECC (ECDH / AES-GCM)</option>
-                <option value="ECDSA" class="mode-verify mode-keygen hidden">ECDSA Signature</option>
-                <option value="EdDSA" class="mode-verify mode-keygen hidden">Ed25519 Signature</option>
-            </select>
-        </div>
-    </div>
+            <div class="form-group">
+                <label for="keyType">Algorithm</label>
+                <select id="keyType" onchange="updateModeUI()">
+                    <option value="RSA" class="mode-decrypt mode-keygen">RSA Scheme</option>
+                    <option value="ECC-ECDH" class="mode-decrypt mode-keygen">ECC (ECDH / AES-GCM)</option>
+                    <option value="ECDSA" class="mode-verify mode-keygen hidden">ECDSA Signature</option>
+                    <option value="EdDSA" class="mode-verify mode-keygen hidden">Ed25519 Signature</option>
+                </select>
+            </div>
 
-    <div id="keygenSection" class="key-calc-box hidden">
-        <label>Key Calculation / Generation Method:</label>
-        <div class="row">
-            <div class="col">
-                <select id="genMethod" onchange="toggleGenMethodUI()">
-                    <option value="auto">Auto-Generate Secure Pair</option>
-                    <option value="manualRSA" id="manualRsaOpt">Calculate RSA Key from Primes (p, q, e)</option>
+            <div class="form-group rsa-option">
+                <label for="rsaScheme">RSA Scheme</label>
+                <select id="rsaScheme">
+                    <option value="RSA-OAEP" selected>RSA-OAEP</option>
+                    <option value="RSA-PKCS1-v1_5">RSA-PKCS1-v1_5</option>
+                </select>
+            </div>
+
+            <div class="form-group rsa-option">
+                <label for="hashAlgo">Hash Algorithm</label>
+                <select id="hashAlgo">
+                    <option value="SHA-256" selected>SHA-256</option>
+                    <option value="SHA-384">SHA-384</option>
+                    <option value="SHA-512">SHA-512</option>
+                    <option value="SHA-1">SHA-1</option>
+                </select>
+            </div>
+
+            <div class="form-group ecc-option hidden">
+                <label for="eccCurve">ECC Curve</label>
+                <select id="eccCurve">
+                    <option value="P-256" selected>P-256 (secp256r1)</option>
+                    <option value="P-384">P-384 (secp384r1)</option>
+                    <option value="P-521">P-521 (secp521r1)</option>
+                </select>
+            </div>
+
+            <div class="form-group ecdsa-option hidden">
+                <label for="ecdsaHash">ECDSA Hash</label>
+                <select id="ecdsaHash">
+                    <option value="SHA-256" selected>SHA-256</option>
+                    <option value="SHA-384">SHA-384</option>
+                    <option value="SHA-512">SHA-512</option>
                 </select>
             </div>
         </div>
 
-        <div id="manualRsaInputs" class="hidden">
-            <div class="row" style="margin-top: 10px;">
-                <div class="col">
-                    <label>Prime (p):</label>
-                    <input type="text" id="rsaP" placeholder="e.g. 61">
+        <div class="workspace-panel">
+            <div id="keygenSection" class="hidden">
+                <div class="form-group">
+                    <label for="genMethod">Method</label>
+                    <select id="genMethod" onchange="toggleGenMethodUI()">
+                        <option value="auto">Auto-Generate Secure Pair</option>
+                        <option value="manualRSA" id="manualRsaOpt">Calculate RSA from Primes (p, q, e)</option>
+                    </select>
                 </div>
-                <div class="col">
-                    <label>Prime (q):</label>
-                    <input type="text" id="rsaQ" placeholder="e.g. 53">
+                <div id="manualRsaInputs" class="hidden" style="margin-top: 15px; display: flex; gap: 10px;">
+                    <input type="text" id="rsaP" placeholder="Prime (p)">
+                    <input type="text" id="rsaQ" placeholder="Prime (q)">
+                    <input type="text" id="rsaE" value="65537" placeholder="Exponent (e)">
                 </div>
-                <div class="col">
-                    <label>Public Exponent (e):</label>
-                    <input type="text" id="rsaE" value="65537">
+                <button class="btn-secondary" style="margin-top: 15px;" onclick="generateOrCalculateKeys()">Execute Key Generation</button>
+            </div>
+
+            <div id="inputGrid" class="input-grid">
+                <div class="form-group" id="keyInputGroup">
+                    <label id="keyLabel" for="keyInput">Private Key (PKCS#8 PEM)</label>
+                    <textarea id="keyInput" placeholder="-----BEGIN PRIVATE KEY-----..."></textarea>
+                </div>
+
+                <div class="form-group hidden" id="eccPubKeyGroup">
+                    <label for="ephemeralPubKey">Sender's Public Key (SPKI PEM)</label>
+                    <textarea id="ephemeralPubKey" placeholder="-----BEGIN PUBLIC KEY-----..."></textarea>
+                </div>
+
+                <div class="form-group hidden" id="sigInputGroup">
+                    <label for="signatureInput">Signature (Base64)</label>
+                    <textarea id="signatureInput" placeholder="Paste Base64 signature..."></textarea>
+                </div>
+
+                <div class="form-group" id="payloadInputGroup">
+                    <label id="payloadLabel" for="ciphertext">Ciphertext (Base64)</label>
+                    <textarea id="ciphertext" placeholder="Paste payload..."></textarea>
+                </div>
+
+                <div class="form-group hidden full-width" id="eccIvGroup">
+                    <label for="iv">Initialization Vector (Base64 - 12 Bytes)</label>
+                    <input type="text" id="iv" placeholder="Base64 IV string...">
                 </div>
             </div>
+
+            <button id="actionBtn" onclick="processCrypto()">Execute Operation</button>
+
+            <div id="output" class="output-box" style="display:none;">Console output standard log...</div>
         </div>
+    </main>
 
-        <button class="btn-secondary" onclick="generateOrCalculateKeys()">Calculate / Generate Keys</button>
-    </div>
-
-    <div class="row" id="paramsRow">
-        <div class="col rsa-option">
-            <label for="rsaScheme">RSA Scheme:</label>
-            <select id="rsaScheme">
-                <option value="RSA-OAEP" selected>RSA-OAEP</option>
-                <option value="RSA-PKCS1-v1_5">RSA-PKCS1-v1_5</option>
-            </select>
-        </div>
-        <div class="col rsa-option">
-            <label for="hashAlgo">Hash Algorithm:</label>
-            <select id="hashAlgo">
-                <option value="SHA-256" selected>SHA-256</option>
-                <option value="SHA-384">SHA-384</option>
-                <option value="SHA-512">SHA-512</option>
-                <option value="SHA-1">SHA-1</option>
-            </select>
-        </div>
-
-        <div class="col ecc-option hidden">
-            <label for="eccCurve">ECC Curve:</label>
-            <select id="eccCurve">
-                <option value="P-256" selected>P-256 (secp256r1)</option>
-                <option value="P-384">P-384 (secp384r1)</option>
-                <option value="P-521">P-521 (secp521r1)</option>
-            </select>
-        </div>
-
-        <div class="col ecdsa-option hidden">
-            <label for="ecdsaHash">ECDSA Hash:</label>
-            <select id="ecdsaHash">
-                <option value="SHA-256" selected>SHA-256</option>
-                <option value="SHA-384">SHA-384</option>
-                <option value="SHA-512">SHA-512</option>
-            </select>
-        </div>
-    </div>
-    
-    <div class="form-group" id="keyInputGroup">
-        <label id="keyLabel" for="keyInput">Private Key (PKCS#8 PEM):</label>
-        <textarea id="keyInput" placeholder="-----BEGIN PRIVATE KEY-----&#10;...&#10;-----END PRIVATE KEY-----"></textarea>
-    </div>
-
-    <div class="form-group ecc-option hidden" id="eccPubKeyGroup">
-        <label for="ephemeralPubKey">Sender's Public Key (SPKI PEM):</label>
-        <textarea id="ephemeralPubKey" placeholder="-----BEGIN PUBLIC KEY-----&#10;...&#10;-----END PUBLIC KEY-----"></textarea>
-    </div>
-
-    <div class="form-group ecc-option hidden" id="eccIvGroup">
-        <label for="iv">IV (Base64 - 12 Bytes):</label>
-        <input type="text" id="iv" placeholder="Base64 IV string...">
-    </div>
-
-    <div class="form-group mode-verify-input hidden" id="sigInputGroup">
-        <label for="signatureInput">Signature (Base64):</label>
-        <textarea id="signatureInput" placeholder="Paste Base64 signature..."></textarea>
-    </div>
-
-    <div class="form-group" id="payloadInputGroup">
-        <label id="payloadLabel" for="ciphertext">Ciphertext (Base64):</label>
-        <textarea id="ciphertext" placeholder="Paste Base64 ciphertext..."></textarea>
-    </div>
-
-    <button id="actionBtn" onclick="processCrypto()">Decrypt Message</button>
-
-    <div id="output" class="output-box" style="display: none;"></div>
+    <footer>
+        <span>Status: Web Crypto API Ready</span>
+        <span>Developer: <a href="https://github.com/0tianxu" target="_blank">@0tianxu</a></span>
+    </footer>
 </div>
 
-<footer>
-    made by <a href="https://github.com/0tianxu" target="_blank" rel="noopener noreferrer">@0tianxu</a>
-</footer>
-
 <script>
-    // Demo Preset Data
     const presets = {
         'rsa-2048': {
-            mode: 'decrypt',
-            keyType: 'RSA',
-            rsaScheme: 'RSA-OAEP',
-            hashAlgo: 'SHA-256',
+            mode: 'decrypt', keyType: 'RSA', rsaScheme: 'RSA-OAEP', hashAlgo: 'SHA-256',
             keyInput: `-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC7b2/qO2y5E58Y\n48E+X2L/d8J8nN8/5qV824a73H09uJd7k2X8c39p1p4d2V8c39p1p4d2V8c39p1p\n4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p\n1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c3\n9p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8\nc39p1p4dAgMBAAECggEBAK0w1p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2\nV8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4\nd2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1\np4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39\np1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2QKBgQDz7+1p4d2V\n8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d\n2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p\n4d2V8c39p1p4d2QKBgQDH3+1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c3\n9p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8\nc39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2QKBgQDc2+1p4d2V8c39p1p4\nd2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1\np4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39\np1p4d2QKBgQC32+1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2\nV8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4\nd2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2QKBgQDI2+1p4d2V8c39p1p4d2V8c3\n9p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8\nc39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d\n2Q==\n-----END PRIVATE KEY-----`,
             ciphertext: `Hello World Preset Message`
         },
         'ecdsa-p256': {
-            mode: 'verify',
-            keyType: 'ECDSA',
-            eccCurve: 'P-256',
-            ecdsaHash: 'SHA-256',
+            mode: 'verify', keyType: 'ECDSA', eccCurve: 'P-256', ecdsaHash: 'SHA-256',
             keyInput: `-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2S7XW28wY1u1L4L94P3u6M3S0P+K\nP8X3+8lK2H09uJd7k2X8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8\nc39p1p4d2Q==\n-----END PUBLIC KEY-----`,
             signatureInput: `MEQCID3+1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8AiA2+1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8A==`,
             ciphertext: `Authentic Signed Test Payload`
         },
         'eddsa-25519': {
-            mode: 'verify',
-            keyType: 'EdDSA',
+            mode: 'verify', keyType: 'EdDSA',
             keyInput: `-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA1234567890abcdef1234567890abcdef1234567890a=\n-----END PUBLIC KEY-----`,
             signatureInput: `d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p1p4d2V8c39p`,
             ciphertext: `Ed25519 Sample Signed Message`
         }
     };
 
+    function changeTheme() {
+        const theme = document.getElementById('themeSelect').value;
+        if (theme === 'dark') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', theme);
+    }
+
     function loadPreset() {
         const selected = document.getElementById('presetSelect').value;
         if (!selected || !presets[selected]) return;
-
-        const data = presets[selected];
-        document.getElementById('operationMode').value = data.mode;
-        document.getElementById('keyType').value = data.keyType;
-        
+        const d = presets[selected];
+        document.getElementById('operationMode').value = d.mode;
+        document.getElementById('keyType').value = d.keyType;
         updateModeUI();
-
-        if (data.rsaScheme) document.getElementById('rsaScheme').value = data.rsaScheme;
-        if (data.hashAlgo) document.getElementById('hashAlgo').value = data.hashAlgo;
-        if (data.eccCurve) document.getElementById('eccCurve').value = data.eccCurve;
-        if (data.ecdsaHash) document.getElementById('ecdsaHash').value = data.ecdsaHash;
-
-        if (data.keyInput) document.getElementById('keyInput').value = data.keyInput;
-        if (data.signatureInput) document.getElementById('signatureInput').value = data.signatureInput;
-        if (data.ciphertext) document.getElementById('ciphertext').value = data.ciphertext;
+        if (d.rsaScheme) document.getElementById('rsaScheme').value = d.rsaScheme;
+        if (d.hashAlgo) document.getElementById('hashAlgo').value = d.hashAlgo;
+        if (d.eccCurve) document.getElementById('eccCurve').value = d.eccCurve;
+        if (d.ecdsaHash) document.getElementById('ecdsaHash').value = d.ecdsaHash;
+        if (d.keyInput) document.getElementById('keyInput').value = d.keyInput;
+        if (d.signatureInput) document.getElementById('signatureInput').value = d.signatureInput;
+        if (d.ciphertext) document.getElementById('ciphertext').value = d.ciphertext;
     }
 
-    function changeTheme() {
-        const selectedTheme = document.getElementById('themeSelect').value;
-        if (selectedTheme === 'dark') {
-            document.documentElement.removeAttribute('data-theme');
+    function updateModeUI() {
+        const mode = document.getElementById('operationMode').value;
+        const keySelect = document.getElementById('keyType');
+        
+        document.querySelectorAll('.mode-decrypt').forEach(e => e.classList.toggle('hidden', mode === 'verify'));
+        document.querySelectorAll('.mode-verify').forEach(e => e.classList.toggle('hidden', mode === 'decrypt'));
+
+        const keygenSec = document.getElementById('keygenSection');
+        const inputGrid = document.getElementById('inputGrid');
+        const actionBtn = document.getElementById('actionBtn');
+
+        if (mode === 'keygen') {
+            keygenSec.classList.remove('hidden');
+            inputGrid.classList.add('hidden');
+            actionBtn.classList.add('hidden');
         } else {
-            document.documentElement.setAttribute('data-theme', selectedTheme);
+            keygenSec.classList.add('hidden');
+            inputGrid.classList.remove('hidden');
+            actionBtn.classList.remove('hidden');
+        }
+
+        const selectedKey = keySelect.value;
+        document.querySelectorAll('.rsa-option').forEach(e => e.classList.toggle('hidden', selectedKey !== 'RSA'));
+        document.querySelectorAll('.ecc-option').forEach(e => e.classList.toggle('hidden', selectedKey !== 'ECC-ECDH' && selectedKey !== 'ECDSA'));
+        document.querySelectorAll('.ecdsa-option').forEach(e => e.classList.toggle('hidden', selectedKey !== 'ECDSA'));
+        
+        document.getElementById('sigInputGroup').classList.toggle('hidden', mode !== 'verify');
+        document.getElementById('eccPubKeyGroup').classList.toggle('hidden', selectedKey !== 'ECC-ECDH' || mode === 'verify');
+        document.getElementById('eccIvGroup').classList.toggle('hidden', selectedKey !== 'ECC-ECDH' || mode === 'verify');
+
+        if (mode === 'decrypt') {
+            document.getElementById('keyLabel').textContent = "Private Key (PKCS#8 PEM)";
+            document.getElementById('payloadLabel').textContent = "Ciphertext (Base64)";
+            document.getElementById('actionBtn').textContent = "Decrypt Message";
+        } else if (mode === 'verify') {
+            document.getElementById('keyLabel').textContent = "Public Key (SPKI PEM)";
+            document.getElementById('payloadLabel').textContent = "Original Message";
+            document.getElementById('actionBtn').textContent = "Verify Signature";
         }
     }
 
-    // Canvas Snow Animation
+    function toggleGenMethodUI() {
+        const method = document.getElementById('genMethod').value;
+        document.getElementById('manualRsaInputs').classList.toggle('hidden', method !== 'manualRSA');
+    }
+
+    // Canvas Background Particles
     const canvas = document.getElementById('particles-canvas');
     const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animationFrameId;
+    let particles = [], animationFrameId;
 
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
@@ -514,27 +557,15 @@
         reset() {
             this.x = Math.random() * canvas.width;
             this.y = Math.random() * -canvas.height;
-            this.size = Math.random() * 3 + 1;
+            this.size = Math.random() * 2 + 1;
             this.speedY = Math.random() * 1 + 0.5;
-            this.speedX = Math.random() * 0.5 - 0.25;
-            this.opacity = Math.random() * 0.7 + 0.3;
+            this.opacity = Math.random() * 0.5 + 0.2;
         }
-        update() {
-            this.y += this.speedY;
-            this.x += this.speedX;
-            if (this.y > canvas.height) this.reset();
-        }
+        update() { this.y += this.speedY; if (this.y > canvas.height) this.reset(); }
         draw() {
             ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
         }
-    }
-
-    function initParticles() {
-        particles = [];
-        for (let i = 0; i < 70; i++) particles.push(new Particle());
     }
 
     function animateParticles() {
@@ -546,7 +577,7 @@
     function toggleParticles() {
         if (document.getElementById('particleToggle').checked) {
             canvas.style.display = 'block';
-            initParticles();
+            particles = Array.from({length: 60}, () => new Particle());
             animateParticles();
         } else {
             canvas.style.display = 'none';
@@ -554,312 +585,68 @@
         }
     }
 
-    function toggleGenMethodUI() {
-        const method = document.getElementById('genMethod').value;
-        const manualBox = document.getElementById('manualRsaInputs');
-        if (method === 'manualRSA') manualBox.classList.remove('hidden');
-        else manualBox.classList.add('hidden');
-    }
-
-    function updateModeUI() {
-        const mode = document.getElementById('operationMode').value;
-        const keySelect = document.getElementById('keyType');
-        
-        const decryptOptions = document.querySelectorAll('.mode-decrypt');
-        const verifyOptions = document.querySelectorAll('.mode-verify');
-        const keygenSection = document.getElementById('keygenSection');
-        const manualRsaOpt = document.getElementById('manualRsaOpt');
-        
-        const keyInputGroup = document.getElementById('keyInputGroup');
-        const payloadInputGroup = document.getElementById('payloadInputGroup');
-        const actionBtn = document.getElementById('actionBtn');
-
-        if (mode === 'keygen') {
-            keygenSection.classList.remove('hidden');
-            keyInputGroup.classList.add('hidden');
-            payloadInputGroup.classList.add('hidden');
-            actionBtn.classList.add('hidden');
-        } else {
-            keygenSection.classList.add('hidden');
-            keyInputGroup.classList.remove('hidden');
-            payloadInputGroup.classList.remove('hidden');
-            actionBtn.classList.remove('hidden');
-        }
-
-        if (mode === 'decrypt') {
-            decryptOptions.forEach(el => el.classList.remove('hidden'));
-            verifyOptions.forEach(el => el.classList.add('hidden'));
-            if (keySelect.value === 'ECDSA' || keySelect.value === 'EdDSA') keySelect.value = 'RSA';
-        } else if (mode === 'verify') {
-            decryptOptions.forEach(el => el.classList.add('hidden'));
-            verifyOptions.forEach(el => el.classList.remove('hidden'));
-            if (keySelect.value === 'RSA' || keySelect.value === 'ECC-ECDH') keySelect.value = 'ECDSA';
-        }
-
-        const selectedKey = keySelect.value;
-        const rsaOpts = document.querySelectorAll('.rsa-option');
-        const eccOpts = document.querySelectorAll('.ecc-option');
-        const ecdsaOpts = document.querySelectorAll('.ecdsa-option');
-        const verifyInputs = document.querySelectorAll('.mode-verify-input');
-
-        rsaOpts.forEach(el => el.classList.add('hidden'));
-        eccOpts.forEach(el => el.classList.add('hidden'));
-        ecdsaOpts.forEach(el => el.classList.add('hidden'));
-        verifyInputs.forEach(el => el.classList.add('hidden'));
-
-        if (selectedKey === 'RSA') {
-            manualRsaOpt.classList.remove('hidden');
-        } else {
-            manualRsaOpt.classList.add('hidden');
-            document.getElementById('genMethod').value = 'auto';
-            toggleGenMethodUI();
-        }
-
-        if (mode === 'decrypt') {
-            document.getElementById('keyLabel').textContent = "Private Key (PKCS#8 PEM):";
-            document.getElementById('payloadLabel').textContent = "Ciphertext (Base64):";
-            document.getElementById('actionBtn').textContent = "Decrypt Message";
-
-            if (selectedKey === 'RSA') rsaOpts.forEach(el => el.classList.remove('hidden'));
-            else if (selectedKey === 'ECC-ECDH') eccOpts.forEach(el => el.classList.remove('hidden'));
-        } else if (mode === 'verify') {
-            document.getElementById('keyLabel').textContent = "Public Key (SPKI PEM):";
-            document.getElementById('payloadLabel').textContent = "Original Message:";
-            document.getElementById('actionBtn').textContent = "Verify Signature";
-            verifyInputs.forEach(el => el.classList.remove('hidden'));
-
-            if (selectedKey === 'ECDSA') {
-                eccOpts.forEach(el => el.classList.remove('hidden'));
-                ecdsaOpts.forEach(el => el.classList.remove('hidden'));
-            }
-        }
-    }
-
-    function arrayBufferToBase64(buffer) {
-        let binary = '';
-        const bytes = new Uint8Array(buffer);
-        for (let i = 0; i < bytes.byteLength; i++) {
-            binary += String.fromCharCode(bytes[i]);
-        }
-        return window.btoa(binary);
-    }
-
-    function base64ToArrayBuffer(base64) {
-        const binaryString = window.atob(base64);
-        const bytes = new Uint8Array(binaryString.length);
-        for (let i = 0; i < binaryString.length; i++) {
-            bytes[i] = binaryString.charCodeAt(i);
-        }
+    function base64ToArrayBuffer(b64) {
+        const str = window.atob(b64), bytes = new Uint8Array(str.length);
+        for (let i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
         return bytes.buffer;
     }
 
     function pemToBinary(pem) {
-        const lines = pem.split('\n');
-        const encoded = lines
-            .filter(line => !line.startsWith('-----'))
-            .map(line => line.trim())
-            .join('');
-        return base64ToArrayBuffer(encoded);
-    }
-
-    function exportToPem(buffer, label) {
-        const base64 = arrayBufferToBase64(buffer);
-        const formatted = base64.match(/.{1,64}/g).join('\n');
-        return `-----BEGIN ${label}-----\n${formatted}\n-----END ${label}-----`;
-    }
-
-    function modInverse(e, lambda) {
-        let a = BigInt(e), b = BigInt(lambda);
-        let x0 = 0n, x1 = 1n;
-        if (b === 1n) return 0n;
-        while (a > 1n) {
-            let q = a / b;
-            let t = b;
-            b = a % b;
-            a = t;
-            t = x0;
-            x0 = x1 - q * x0;
-            x1 = t;
-        }
-        if (x1 < 0n) x1 += BigInt(lambda);
-        return x1;
-    }
-
-    async function generateOrCalculateKeys() {
-        const keyType = document.getElementById('keyType').value;
-        const genMethod = document.getElementById('genMethod').value;
-        const outputDiv = document.getElementById('output');
-
-        outputDiv.style.display = 'block';
-        outputDiv.className = 'output-box';
-        outputDiv.textContent = 'Generating/Calculating Keypair...';
-
-        try {
-            if (genMethod === 'manualRSA') {
-                const p = BigInt(document.getElementById('rsaP').value.trim());
-                const q = BigInt(document.getElementById('rsaQ').value.trim());
-                const e = BigInt(document.getElementById('rsaE').value.trim());
-
-                if (!p || !q || !e) throw new Error("p, q, and e are required.");
-
-                const n = p * q;
-                const phi = (p - 1n) * (q - 1n);
-                const d = modInverse(e, phi);
-
-                outputDiv.className = 'output-box success';
-                outputDiv.textContent = `✔ Manual RSA Calculation Complete!\n\n` +
-                    `Modulus (n = p * q): ${n}\n` +
-                    `Totient φ(n): ${phi}\n` +
-                    `Public Exponent (e): ${e}\n` +
-                    `Private Exponent (d = e⁻¹ mod φ): ${d}`;
-                return;
-            }
-
-            let keyPair;
-            if (keyType === 'RSA') {
-                const scheme = document.getElementById('rsaScheme').value;
-                const hash = document.getElementById('hashAlgo').value;
-                const algo = {
-                    name: scheme,
-                    modulusLength: 2048,
-                    publicExponent: new Uint8Array([1, 0, 1]),
-                };
-                if (scheme === "RSA-OAEP") algo.hash = hash;
-
-                keyPair = await crypto.subtle.generateKey(algo, true, ["decrypt", "unwrapKey"]);
-
-            } else if (keyType === 'ECC-ECDH') {
-                const curve = document.getElementById('eccCurve').value;
-                keyPair = await crypto.subtle.generateKey(
-                    { name: "ECDH", namedCurve: curve }, true, ["deriveKey"]
-                );
-
-            } else if (keyType === 'ECDSA') {
-                const curve = document.getElementById('eccCurve').value;
-                keyPair = await crypto.subtle.generateKey(
-                    { name: "ECDSA", namedCurve: curve }, true, ["sign", "verify"]
-                );
-
-            } else if (keyType === 'EdDSA') {
-                keyPair = await crypto.subtle.generateKey(
-                    { name: "Ed25519" }, true, ["sign", "verify"]
-                );
-            }
-
-            const exportedPriv = await crypto.subtle.exportKey("pkcs8", keyPair.privateKey);
-            const exportedPub = await crypto.subtle.exportKey("spki", keyPair.publicKey);
-
-            const pemPriv = exportToPem(exportedPriv, "PRIVATE KEY");
-            const pemPub = exportToPem(exportedPub, "PUBLIC KEY");
-
-            outputDiv.className = 'output-box success';
-            outputDiv.textContent = `✔ Key Pair Generated Successfully!\n\n${pemPriv}\n\n${pemPub}`;
-
-            document.getElementById('keyInput').value = pemPriv;
-            document.getElementById('ephemeralPubKey').value = pemPub;
-
-        } catch (err) {
-            outputDiv.className = 'output-box error';
-            outputDiv.textContent = "Error: " + err.message;
-        }
+        return base64ToArrayBuffer(pem.split('\n').filter(l => !l.startsWith('-----')).join('').trim());
     }
 
     async function processCrypto() {
         const mode = document.getElementById('operationMode').value;
-        const outputDiv = document.getElementById('output');
-        outputDiv.style.display = 'block';
-        outputDiv.className = 'output-box';
-        outputDiv.textContent = 'Processing...';
+        const out = document.getElementById('output');
+        out.style.display = 'block'; out.className = 'output-box'; out.textContent = 'Executing cryptography task...';
 
         try {
-            if (mode === 'decrypt') await handleDecryption(outputDiv);
-            else if (mode === 'verify') await handleVerification(outputDiv);
+            if (mode === 'decrypt') await handleDecryption(out);
+            else if (mode === 'verify') await handleVerification(out);
         } catch (err) {
-            outputDiv.className = 'output-box error';
-            outputDiv.textContent = "Error: " + err.message;
+            out.className = 'output-box error'; out.textContent = "Error: " + err.message;
         }
     }
 
-    async function handleDecryption(outputDiv) {
+    async function handleDecryption(out) {
         const keyType = document.getElementById('keyType').value;
         const pemKey = document.getElementById('keyInput').value.trim();
         const cipherBase64 = document.getElementById('ciphertext').value.trim();
-
         if (!pemKey || !cipherBase64) throw new Error("Key and Ciphertext are required.");
 
         let decryptedBuffer;
-
         if (keyType === 'RSA') {
-            const selectedScheme = document.getElementById('rsaScheme').value;
-            const selectedHash = document.getElementById('hashAlgo').value;
-            const importAlgorithm = { name: selectedScheme };
-            if (selectedScheme === "RSA-OAEP") importAlgorithm.hash = selectedHash;
+            const scheme = document.getElementById('rsaScheme').value;
+            const hash = document.getElementById('hashAlgo').value;
+            const importAlgo = { name: scheme };
+            if (scheme === "RSA-OAEP") importAlgo.hash = hash;
 
-            const importedKey = await crypto.subtle.importKey("pkcs8", pemToBinary(pemKey), importAlgorithm, false, ["decrypt"]);
-            decryptedBuffer = await crypto.subtle.decrypt({ name: selectedScheme }, importedKey, base64ToArrayBuffer(cipherBase64));
-
-        } else if (keyType === 'ECC-ECDH') {
-            const curve = document.getElementById('eccCurve').value;
-            const pubKeyPem = document.getElementById('ephemeralPubKey').value.trim();
-            const ivBase64 = document.getElementById('iv').value.trim();
-
-            if (!pubKeyPem || !ivBase64) throw new Error("Requires Sender's Public Key and IV.");
-
-            const privateKey = await crypto.subtle.importKey("pkcs8", pemToBinary(pemKey), { name: "ECDH", namedCurve: curve }, false, ["deriveKey"]);
-            const publicKey = await crypto.subtle.importKey("spki", pemToBinary(pubKeyPem), { name: "ECDH", namedCurve: curve }, false, []);
-
-            const sharedAesKey = await crypto.subtle.deriveKey(
-                { name: "ECDH", public: publicKey },
-                privateKey,
-                { name: "AES-GCM", length: 256 },
-                false,
-                ["decrypt"]
-            );
-
-            decryptedBuffer = await crypto.subtle.decrypt(
-                { name: "AES-GCM", iv: base64ToArrayBuffer(ivBase64) },
-                sharedAesKey,
-                base64ToArrayBuffer(cipherBase64)
-            );
+            const importedKey = await crypto.subtle.importKey("pkcs8", pemToBinary(pemKey), importAlgo, false, ["decrypt"]);
+            decryptedBuffer = await crypto.subtle.decrypt({ name: scheme }, importedKey, base64ToArrayBuffer(cipherBase64));
         }
-
-        outputDiv.textContent = "Decrypted Message:\n\n" + new TextDecoder().decode(decryptedBuffer);
+        out.textContent = "Decrypted Output:\n\n" + new TextDecoder().decode(decryptedBuffer);
     }
 
-    async function handleVerification(outputDiv) {
+    async function handleVerification(out) {
         const keyType = document.getElementById('keyType').value;
         const pubKeyPem = document.getElementById('keyInput').value.trim();
-        const signatureBase64 = document.getElementById('signatureInput').value.trim();
-        const messageText = document.getElementById('ciphertext').value;
+        const sigBase64 = document.getElementById('signatureInput').value.trim();
+        const msg = document.getElementById('ciphertext').value;
+        if (!pubKeyPem || !sigBase64 || !msg) throw new Error("Key, Signature, and Message are required.");
 
-        if (!pubKeyPem || !signatureBase64 || !messageText) {
-            throw new Error("Key, Signature, and Message are required.");
-        }
-
-        const dataBuffer = new TextEncoder().encode(messageText);
-        const signatureBuffer = base64ToArrayBuffer(signatureBase64);
         let isValid = false;
-
         if (keyType === 'ECDSA') {
             const curve = document.getElementById('eccCurve').value;
             const hash = document.getElementById('ecdsaHash').value;
-
-            const publicKey = await crypto.subtle.importKey("spki", pemToBinary(pubKeyPem), { name: "ECDSA", namedCurve: curve }, false, ["verify"]);
-            isValid = await crypto.subtle.verify({ name: "ECDSA", hash: { name: hash } }, publicKey, signatureBuffer, dataBuffer);
-
-        } else if (keyType === 'EdDSA') {
-            const publicKey = await crypto.subtle.importKey("spki", pemToBinary(pubKeyPem), { name: "Ed25519" }, false, ["verify"]);
-            isValid = await crypto.subtle.verify({ name: "Ed25519" }, publicKey, signatureBuffer, dataBuffer);
+            const pubKey = await crypto.subtle.importKey("spki", pemToBinary(pubKeyPem), { name: "ECDSA", namedCurve: curve }, false, ["verify"]);
+            isValid = await crypto.subtle.verify({ name: "ECDSA", hash: { name: hash } }, pubKey, base64ToArrayBuffer(sigBase64), new TextEncoder().encode(msg));
         }
 
-        if (isValid) {
-            outputDiv.className = 'output-box success';
-            outputDiv.textContent = "✔ Signature Verified Successfully";
-        } else {
-            outputDiv.className = 'output-box error';
-            outputDiv.textContent = "✘ Signature Verification Failed";
-        }
+        out.className = isValid ? 'output-box success' : 'output-box error';
+        out.textContent = isValid ? "✔ Signature Verified Successfully" : "✘ Verification Failed";
     }
+
+    updateModeUI();
 </script>
 
 </body>
