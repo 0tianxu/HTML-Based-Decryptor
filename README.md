@@ -1,4 +1,4 @@
-# Rice Decryptor 🌾
+# Rice Decryptor
 
 Lightweight, single-file HTML/JS tool for client-side asymmetric decryption and signature verification. Powered natively by the **Web Crypto API**—zero dependencies, completely offline, and private.
 
@@ -8,8 +8,8 @@ Lightweight, single-file HTML/JS tool for client-side asymmetric decryption and 
 
 - 🔐 **Decryption**: RSA (`RSA-OAEP`, `PKCS1-v1_5`) & ECC Hybrid (`ECDH` + `AES-GCM`).
 - ✍️ **Verification**: `ECDSA` & `EdDSA` (`Ed25519`).
-- 🎨 **UI Themes**: Dark, Cyberpunk, Light, and Midnight Blue + Snow particle background.
-- 🛡️ **100% Client-Side**: No data leaves your browser.
+- 🎨 **Customizable UI Themes**: The UI Themes are customizable (no shit)
+- 🛡️ **100% Client-Side**: No data leaves your browser. (duh it's a local html file)
 
 ---
 
@@ -39,3 +39,4 @@ Lightweight, single-file HTML/JS tool for client-side asymmetric decryption and 
 ## 👤 Author
 
 Made by **[@0tianxu](https://github.com/0tianxu)** | MIT License
+</======3
