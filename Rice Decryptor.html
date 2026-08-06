@@ -22,8 +22,8 @@
             --output-bg: #090d16;
             --font-main: 'Inter', system-ui, sans-serif;
             --font-code: 'Fira Code', monospace;
-            --radius: 12px;
-            --glow: 0 0 20px rgba(56, 189, 248, 0.15);
+            --radius: 8px;
+            --glow: 0 0 15px rgba(56, 189, 248, 0.15);
         }
 
         [data-theme="cyberpunk"] {
@@ -54,7 +54,7 @@
             --output-bg: #f1f5f9;
             --font-main: 'Playfair Display', Georgia, serif;
             --font-code: 'Fira Code', monospace;
-            --radius: 16px;
+            --radius: 10px;
             --glow: 0 10px 25px rgba(0, 0, 0, 0.05);
         }
 
@@ -70,26 +70,24 @@
             --output-bg: #020617;
             --font-main: 'Outfit', sans-serif;
             --font-code: 'Fira Code', monospace;
-            --radius: 12px;
-            --glow: 0 0 30px rgba(99, 102, 241, 0.2);
+            --radius: 8px;
+            --glow: 0 0 20px rgba(99, 102, 241, 0.2);
         }
 
         * {
             box-sizing: border-box;
-            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
-        body {
-            font-family: var(--font-main);
-            background-color: var(--bg-color);
-            color: var(--text-color);
+        html, body {
             margin: 0;
             padding: 0;
-            height: 100vh;
             width: 100vw;
+            height: 100vh;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
         }
 
         #particles-canvas {
@@ -103,19 +101,18 @@
             display: none;
         }
 
-        /* Full Screen Dashboard Layout */
+        /* Fixed Viewport App Shell */
         .app-layout {
             position: relative;
             z-index: 1;
             display: grid;
             grid-template-rows: auto 1fr auto;
-            height: 100vh;
             width: 100vw;
-            padding: 20px 30px;
-            gap: 20px;
+            height: 100vh;
+            padding: 12px 16px;
+            gap: 12px;
         }
 
-        /* Top Header Navigation Bar */
         header {
             display: flex;
             justify-content: space-between;
@@ -124,33 +121,28 @@
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
-            padding: 12px 24px;
-            box-shadow: var(--glow);
+            padding: 8px 16px;
         }
 
         h1 {
             margin: 0;
-            font-size: 1.4rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            letter-spacing: -0.5px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 15px;
         }
 
-        /* Main Workspace Splitting */
+        /* 2-Column Full Screen Workspace */
         main {
             display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 20px;
+            grid-template-columns: 280px 1fr;
+            gap: 12px;
             height: 100%;
-            min-height: 0; /* Important for inner scrolling */
+            min-height: 0;
         }
 
         .sidebar-panel, .workspace-panel {
@@ -158,29 +150,27 @@
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
-            padding: 20px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            overflow-y: auto;
-            box-shadow: var(--glow);
+            gap: 10px;
+            min-height: 0;
         }
 
         .workspace-panel {
-            display: grid;
-            grid-template-rows: auto 1fr auto;
-            gap: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        /* Form Controls */
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
         }
 
         label {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: var(--label-color);
             text-transform: uppercase;
@@ -194,13 +184,13 @@
             border-radius: calc(var(--radius) / 2);
             color: var(--text-color);
             font-family: var(--font-code);
-            padding: 10px 12px;
-            font-size: 0.9rem;
+            padding: 6px 10px;
+            font-size: 0.85rem;
             outline: none;
         }
 
         select, input[type="text"] {
-            height: 42px;
+            height: 34px;
             font-family: var(--font-main);
         }
 
@@ -212,15 +202,14 @@
         textarea {
             resize: none;
             height: 100%;
-            min-height: 120px;
         }
 
-        /* Split Input Grid */
+        /* Dynamic Grid for Inputs to Auto-Fill Height without Scrolling */
         .input-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            height: 100%;
+            gap: 10px;
+            flex: 1;
             min-height: 0;
         }
 
@@ -228,18 +217,18 @@
             grid-column: span 2;
         }
 
-        /* Action Buttons */
         button {
             background: var(--accent-color);
             color: #ffffff;
             border: none;
             border-radius: calc(var(--radius) / 2);
-            padding: 14px 24px;
+            padding: 10px 16px;
             font-family: var(--font-main);
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.9rem;
             cursor: pointer;
             box-shadow: var(--glow);
+            height: 40px;
         }
 
         button:hover {
@@ -257,18 +246,18 @@
             color: #fff;
         }
 
-        /* Console Output Box */
+        /* Fixed Height Console Area */
         .output-box {
             background: var(--output-bg);
             border: 1px solid var(--border-color);
             border-left: 4px solid var(--accent-color);
             border-radius: calc(var(--radius) / 2);
-            padding: 15px;
+            padding: 10px;
             font-family: var(--font-code);
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             white-space: pre-wrap;
             word-break: break-all;
-            max-height: 180px;
+            height: 110px;
             overflow-y: auto;
         }
 
@@ -285,9 +274,9 @@
         .checkbox-label {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--label-color);
         }
 
@@ -297,9 +286,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             color: var(--label-color);
-            padding: 0 10px;
+            padding: 0 4px;
         }
 
         footer a {
@@ -317,9 +306,9 @@
         <h1>🌾 Rice Decryptor</h1>
         <div class="header-controls">
             <div class="form-group" style="flex-direction:row; align-items:center;">
-                <label for="presetSelect" style="margin:0;">Preset:</label>
+                <label for="presetSelect" style="margin:0;">Demo:</label>
                 <select id="presetSelect" onchange="loadPreset()">
-                    <option value="">-- Select Demo --</option>
+                    <option value="">-- Load Preset --</option>
                     <option value="rsa-2048">RSA-OAEP 2048-bit</option>
                     <option value="ecdsa-p256">ECDSA P-256 Signature</option>
                     <option value="eddsa-25519">Ed25519 Signature</option>
@@ -343,7 +332,7 @@
     <main>
         <div class="sidebar-panel">
             <div class="form-group">
-                <label for="operationMode">Mode</label>
+                <label for="operationMode">Operation Mode</label>
                 <select id="operationMode" onchange="updateModeUI()">
                     <option value="decrypt" selected>Decrypt Payload</option>
                     <option value="verify">Verify Signature</option>
@@ -352,7 +341,7 @@
             </div>
 
             <div class="form-group">
-                <label for="keyType">Algorithm</label>
+                <label for="keyType">Algorithm Scheme</label>
                 <select id="keyType" onchange="updateModeUI()">
                     <option value="RSA" class="mode-decrypt mode-keygen">RSA Scheme</option>
                     <option value="ECC-ECDH" class="mode-decrypt mode-keygen">ECC (ECDH / AES-GCM)</option>
@@ -362,7 +351,7 @@
             </div>
 
             <div class="form-group rsa-option">
-                <label for="rsaScheme">RSA Scheme</label>
+                <label for="rsaScheme">RSA Padding Scheme</label>
                 <select id="rsaScheme">
                     <option value="RSA-OAEP" selected>RSA-OAEP</option>
                     <option value="RSA-PKCS1-v1_5">RSA-PKCS1-v1_5</option>
@@ -370,7 +359,7 @@
             </div>
 
             <div class="form-group rsa-option">
-                <label for="hashAlgo">Hash Algorithm</label>
+                <label for="hashAlgo">Hash Function</label>
                 <select id="hashAlgo">
                     <option value="SHA-256" selected>SHA-256</option>
                     <option value="SHA-384">SHA-384</option>
@@ -380,7 +369,7 @@
             </div>
 
             <div class="form-group ecc-option hidden">
-                <label for="eccCurve">ECC Curve</label>
+                <label for="eccCurve">ECC Curve Type</label>
                 <select id="eccCurve">
                     <option value="P-256" selected>P-256 (secp256r1)</option>
                     <option value="P-384">P-384 (secp384r1)</option>
@@ -399,20 +388,20 @@
         </div>
 
         <div class="workspace-panel">
-            <div id="keygenSection" class="hidden">
+            <div id="keygenSection" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
                 <div class="form-group">
-                    <label for="genMethod">Method</label>
+                    <label for="genMethod">Generation Method</label>
                     <select id="genMethod" onchange="toggleGenMethodUI()">
                         <option value="auto">Auto-Generate Secure Pair</option>
                         <option value="manualRSA" id="manualRsaOpt">Calculate RSA from Primes (p, q, e)</option>
                     </select>
                 </div>
-                <div id="manualRsaInputs" class="hidden" style="margin-top: 15px; display: flex; gap: 10px;">
+                <div id="manualRsaInputs" class="hidden" style="display: flex; gap: 8px;">
                     <input type="text" id="rsaP" placeholder="Prime (p)">
                     <input type="text" id="rsaQ" placeholder="Prime (q)">
                     <input type="text" id="rsaE" value="65537" placeholder="Exponent (e)">
                 </div>
-                <button class="btn-secondary" style="margin-top: 15px;" onclick="generateOrCalculateKeys()">Execute Key Generation</button>
+                <button class="btn-secondary" onclick="generateOrCalculateKeys()">Execute Generation</button>
             </div>
 
             <div id="inputGrid" class="input-grid">
@@ -437,19 +426,18 @@
                 </div>
 
                 <div class="form-group hidden full-width" id="eccIvGroup">
-                    <label for="iv">Initialization Vector (Base64 - 12 Bytes)</label>
+                    <label for="iv">IV (Base64 - 12 Bytes)</label>
                     <input type="text" id="iv" placeholder="Base64 IV string...">
                 </div>
             </div>
 
             <button id="actionBtn" onclick="processCrypto()">Execute Operation</button>
-
             <div id="output" class="output-box" style="display:none;">Console output standard log...</div>
         </div>
     </main>
 
     <footer>
-        <span>Status: Web Crypto API Ready</span>
+        <span>Status: Web Crypto Engine Operational</span>
         <span>Developer: <a href="https://github.com/0tianxu" target="_blank">@0tianxu</a></span>
     </footer>
 </div>
