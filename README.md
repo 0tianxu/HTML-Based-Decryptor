@@ -1,6 +1,6 @@
 # Rice Decryptor
 
-Lightweight, single-file HTML/JS tool for client-side asymmetric decryption and signature verification. Powered natively by the **Web Crypto API**—zero dependencies, completely offline, and private.
+Lightweight, single-file HTML/JS tool for client-side asymmetric decryption and signature verification. Works completely offline!
 
 ---
 
